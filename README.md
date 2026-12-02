@@ -161,6 +161,15 @@ Giao diện là trang tĩnh (GitHub Pages); API cần một máy chủ Node.js v
 - Phím Escape khi đang toàn màn hình do trình duyệt xử lý và không tới được trang, nên được phát hiện qua sự kiện `fullscreenchange`.
 - Không đo chuyển động mắt/đầu; độ tập trung ước tính qua rời trang, câu hỏi kiểm tra và tự đánh giá.
 
+## Trang web trên Vercel
+
+Repo có sẵn [vercel.json](vercel.json) (cài bằng `npm ci`, build `npm run build -w @tptl/web`, xuất `apps/web/dist`) và [apps/web/.env.production](apps/web/.env.production) chứa địa chỉ API, nên không cần nhập gì thêm khi tạo dự án:
+
+1. Vào [vercel.com](https://vercel.com), đăng nhập bằng GitHub > **Add New… > Project** > chọn repo này > **Import** (giữ nguyên Root Directory là thư mục gốc) > **Deploy**. Địa chỉ trang có dạng `https://ten-du-an.vercel.app`; đổi tên ở Settings > Domains.
+2. Trên Render, thêm địa chỉ Vercel vào `WEB_ORIGIN` (cách nhau bằng dấu phẩy với địa chỉ cũ), ví dụ `https://devk4z.github.io,https://ten-du-an.vercel.app`, rồi lưu (Render tự khởi động lại API).
+3. Nếu dùng đăng nhập Google/Facebook: thêm địa chỉ Vercel vào Authorized JavaScript origins (Google Cloud Console) và App Domains (Facebook).
+4. Mỗi lần push lên `main`, Vercel tự build lại. Khi đã dùng ổn trên Vercel, có thể tắt GitHub Pages (Settings > Pages) và workflow `pages.yml`.
+
 ## Đưa mã nguồn về riêng tư
 
 GitHub Pages miễn phí không chạy từ repo riêng tư, nên phải chuyển trang web sang nơi khác trước khi đổi repo sang Private:
