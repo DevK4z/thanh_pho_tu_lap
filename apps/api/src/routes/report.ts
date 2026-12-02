@@ -30,7 +30,7 @@ export function reportRoutes(app: FastifyInstance, { db, env, requireUser, isAdm
     const code = new Map(ps.map(({ p }) => [p.id, p.participantCode]));
     const ms = (d: Date | null) => (d ? d.getTime() : null);
     req.log.info({ adminId: u?.id ?? 'backup', sessions: ss.length }, 'admin_export');
-    reply.header('content-disposition', `attachment; filename="thanh-pho-tu-lap-${new Date().toISOString().slice(0, 10)}.json"`);
+    reply.header('content-disposition', `attachment; filename="thanh-pho-tu-than-${new Date().toISOString().slice(0, 10)}.json"`);
     return {
       exportedAt: Date.now(),
       // Bản sao lưu giữ cả nhóm riêng của khách, đánh dấu personal để lọc khi phân tích.

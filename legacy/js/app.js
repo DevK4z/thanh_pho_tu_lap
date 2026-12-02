@@ -716,7 +716,7 @@ function exportCSV(){
   var csv='﻿'+rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',');}).join('\r\n');
   var a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
-  a.download='thanh-pho-tu-lap-'+dkey(Date.now())+'.csv';
+  a.download='thanh-pho-tu-than-'+dkey(Date.now())+'.csv';
   document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},0);
   toast('Đã tải file CSV.');

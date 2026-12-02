@@ -1,4 +1,4 @@
-<title>Thành Phố Tự Lập</title>
+<title>Thành Phố Tự Thân</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -259,7 +259,7 @@ details p{margin-top:8px;font-size:13px;color:var(--muted)}
   <header class="top">
     <div>
       <p class="eyebrow">CLB kỷ luật tự thân và tập trung sâu</p>
-      <h1>Thành Phố Tự Lập</h1>
+      <h1>Thành Phố Tự Thân</h1>
     </div>
     <div class="who" id="who"></div>
   </header>
@@ -906,7 +906,7 @@ function render(){
   var who=$('who'),tabs=$('tabs'),v=$('view');
   who.textContent=S.me?S.me.name:'';
   if(!S.ready){tabs.innerHTML='';v.innerHTML='<div class="card muted">Đang mở thành phố…</div>';return;}
-  if(!S.db||!S.uid){tabs.innerHTML='';v.innerHTML='<div class="card stack"><h2>Cần đăng nhập</h2><p>Thị Trấn Tự Lập lưu tiến độ của từng người nên cần mở trang trong tài khoản đã được chia sẻ. Hãy đăng nhập hoặc nhờ người tổ chức gửi lại liên kết.</p></div>';return;}
+  if(!S.db||!S.uid){tabs.innerHTML='';v.innerHTML='<div class="card stack"><h2>Cần đăng nhập</h2><p>Thành Phố Tự Thân lưu tiến độ của từng người nên cần mở trang trong tài khoản đã được chia sẻ. Hãy đăng nhập hoặc nhờ người tổ chức gửi lại liên kết.</p></div>';return;}
   if(S.err){tabs.innerHTML='';v.innerHTML='<div class="card stack"><h2>Chưa đọc được dữ liệu</h2><p>'+esc(errMsg(S.err))+'</p></div>';return;}
   if(!S.loaded){tabs.innerHTML='';v.innerHTML='<div class="card muted">Đang tải dữ liệu CLB…</div>';return;}
   var f=S.flow;var inFlow=f&&(f.step==='run'||f.step==='verify');
@@ -1117,7 +1117,7 @@ function exportCSV(){
     rows.push([p.name,p.createdAt?dkey(p.createdAt):'',p.totalFocusMin||0,a.s,a.c,a.q,a.comp==null?'':Math.round(a.comp*100)+'%',a.dn,a.ms,a.quiz==null?'':Math.round(a.quiz*100)+'%',a.focus==null?'':a.focus,w.disc==null?'':w.disc,(function(){var x=trustOf(p,keysBack(30,0));return x==null?'':x;})(),a.vf+'/'+(a.vf+a.uv),effMin(p),p.unverifiedMin||0,p.lastAt?dkey(p.lastAt):'']);});
   var csv='﻿'+rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',');}).join('\r\n');
   if(!S.dl){toast('Trang này chưa cho phép tải file.');return;}
-  S.dl.save({filename:'thi-tran-tu-lap-'+dkey(Date.now())+'.csv',data:csv}).then(function(){toast('Đã lưu file CSV.');}).catch(function(e){if(e&&e.code==='declined')return;toast('Không tải được file CSV.');});
+  S.dl.save({filename:'thanh-pho-tu-than-'+dkey(Date.now())+'.csv',data:csv}).then(function(){toast('Đã lưu file CSV.');}).catch(function(e){if(e&&e.code==='declined')return;toast('Không tải được file CSV.');});
 }
 function viewAdmin(){
   var k7=keysBack(7,0),p7=keysBack(7,7);

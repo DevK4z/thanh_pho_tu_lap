@@ -29,7 +29,7 @@ async function downloadAll() {
   const data = await api<FullExport>('GET', '/admin/export');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
-  a.download = `thanh-pho-tu-lap-du-lieu-${dkey(Date.now())}.json`;
+  a.download = `thanh-pho-tu-than-du-lieu-${dkey(Date.now())}.json`;
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);

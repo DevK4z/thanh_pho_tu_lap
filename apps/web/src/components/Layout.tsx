@@ -11,7 +11,7 @@ export function Layout({ who, nav, children }: { who?: ReactNode; nav?: ReactNod
           </div>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[.08em] text-muted">CLB kỷ luật tự thân và tập trung sâu</p>
-            <h1 className="bg-linear-to-r from-pine to-[color-mix(in_srgb,var(--pine)_55%,var(--lamp))] bg-clip-text text-transparent">Thành Phố Tự Lập</h1>
+            <h1 className="bg-linear-to-r from-pine to-[color-mix(in_srgb,var(--pine)_55%,var(--lamp))] bg-clip-text text-transparent">Thành Phố Tự Thân</h1>
           </div>
         </div>
         {who}
