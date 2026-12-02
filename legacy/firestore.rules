@@ -1,5 +1,5 @@
 rules_version = '2';
-// Quy tắc bảo mật Firestore cho Thành Phố Tự Lập.
+// Quy tắc bảo mật Firestore cho Thành Phố Tự Thân.
 // Dán vào Firebase Console > Firestore Database > Rules, hoặc chạy: firebase deploy --only firestore:rules
 //
 // users/{uid}                              hồ sơ: tên, cách đăng nhập, nhóm đang tham gia (groupId)

@@ -1,4 +1,4 @@
-# Thành Phố Tự Lập
+# Thành Phố Tự Thân
 
 Mini app cho CLB rèn luyện kỷ luật tự thân và khả năng tập trung sâu, trình bày như một game xây thành phố đẳng cự.
 

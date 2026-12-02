@@ -110,7 +110,7 @@ describe('quyền truy cập', () => {
   it('tải toàn bộ dữ liệu: chỉ quản trị viên, có mã cá nhân, không có email hay đáp án', async () => {
     expect((await call('GET', '/admin/export', await guest('Không quyền'))).status).toBe(403);
     const res = await app.inject({ method: 'GET', url: '/api/admin/export', headers: { authorization: 'Bearer ' + admin } });
-    expect(res.headers['content-disposition']).toMatch(/attachment; filename="thanh-pho-tu-lap-\d{4}-\d{2}-\d{2}\.json"/);
+    expect(res.headers['content-disposition']).toMatch(/attachment; filename="thanh-pho-tu-than-\d{4}-\d{2}-\d{2}\.json"/);
     const x = res.json() as FullExport;
     // Hai nhóm thật; các nhóm riêng của tài khoản khách cũng có trong bản sao lưu, được đánh dấu personal.
     expect(x.groups.filter((g) => !g.personal)).toHaveLength(2);
